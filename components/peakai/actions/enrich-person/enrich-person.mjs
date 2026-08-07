@@ -3,34 +3,28 @@ import app from "../../peakai.app.mjs";
 export default {
   key: "peakai-enrich-person",
   name: "Enrich Person",
-  description: "Look up verified contact details (email, phone, title) for a person by name and company domain. [See the docs](https://docs.thepeakai.com/api/enrich-person)",
+  description: "Get a full profile (name, current role, experience, education, skills) from a public LinkedIn profile URL. [See the docs](https://docs.thepeakai.com/#3-contact-lookup)",
   version: "0.0.1",
   type: "action",
   props: {
     app,
-    fullName: {
+    profileUrl: {
       propDefinition: [
         app,
-        "fullName",
-      ],
-    },
-    domain: {
-      propDefinition: [
-        app,
-        "domain",
-      ],
+        "profileUrl",
+        ],
     },
   },
   async run({ $ }) {
-    const response = await this.app.enrichPerson({
+    const response = await this.app.lookup({
       $,
-      data: {
-        full_name: this.fullName,
-        domain: this.domain,
+      params: {
+        type: "enrich",
+        profile_url: this.profileUrl,
       },
     });
 
-    $.export("$summary", `Enriched data for "${this.fullName}"`);
+  $.export("$summary", `Enriched profile for "${this.profileUrl}"`);
     return response;
   },
 };
